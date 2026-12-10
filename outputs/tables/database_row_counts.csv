@@ -1,0 +1,6 @@
+table,expected_rows,actual_rows,status
+raw_ambulance_incidents,799993,799993,PASS
+raw_fire_incidents,109724,109724,PASS
+raw_trolleys,7306,7306,PASS
+raw_weather,87672,87672,PASS
+source_manifest,13,13,PASS

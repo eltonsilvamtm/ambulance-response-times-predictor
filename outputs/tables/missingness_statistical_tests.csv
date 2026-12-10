@@ -1,0 +1,4 @@
+variable,sample_size,chi_square,degrees_of_freedom,p_value,cramers_v,minimum_expected_count,expected_cells_below_5,total_cells,significant_at_0_05,significant_bonferroni
+year,799993,5459.760007375765,9,0.0,0.08261210399128754,11758.485896751597,0,20,True,True
+station_name,799993,2574.7785548708116,14,0.0,0.0567318372298604,1.4251174697778606,1,30,True,True
+criticality,799993,380.1458754186748,6,5.1731164548140935e-79,0.02179877295067861,34.83620481679215,0,14,True,True
