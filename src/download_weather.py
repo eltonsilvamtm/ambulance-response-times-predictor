@@ -98,7 +98,7 @@ def main():
 
         print("Existing raw weather file verified.")
 
-    elif raw_file.exists() or metadata_file.exists():
+    elif raw_file.exists():
 
         raise RuntimeError(
             "Incomplete existing weather files. "
