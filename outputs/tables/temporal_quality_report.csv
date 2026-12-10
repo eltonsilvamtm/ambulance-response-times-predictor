@@ -1,0 +1,12 @@
+service,period,filename,rows,first_date,last_date,invalid_dates,outside_expected_period,duplicate_source_ids,unique_stations
+ambulance,2025,dfb-ambulance-incidents-2025.csv,83233,2025-01-01,2025-12-31,0,0,0,14
+fire,2025,dfb-fire-incidents-2025.csv,12960,2025-01-01,2025-12-31,0,0,0,14
+ambulance,2024,2024-dfb-ambulance-incidents-da.csv,81435,2024-01-01,2024-12-31,0,0,0,14
+ambulance,2023,2023-open-data-dfb-ambulance.csv,80916,2023-01-01,2023-12-31,0,0,0,14
+fire,2023,dfb-fire-2023-opendata.csv,10951,2023-01-01,2023-12-31,0,0,0,14
+ambulance,2020-2022,da-opendata-2020-to-2022-with-stn-area.csv,236564,2020-01-01,2022-12-31,0,0,0,14
+fire,2020-2022,df-opendata-2020-to-2022-with-stn-area.csv,35163,2020-01-01,2022-12-31,0,0,0,14
+ambulance,2018-2019,da-opendata-2018-to-2019-with-stn-area.csv,158798,2018-01-01,2019-12-31,0,0,0,14
+fire,2018-2019,df-opendata-2018-to-2019-with-stn-area.csv,25174,2018-01-01,2019-12-31,0,0,0,14
+ambulance,2016-2017,da-opendata-2016-to-2017-with-stn-area.csv,159047,2016-01-01,2017-12-31,0,0,0,15
+fire,2016-2017,df-opendata-2016-to-2017-with-stn-area.csv,25476,2016-01-01,2017-12-31,0,0,0,14

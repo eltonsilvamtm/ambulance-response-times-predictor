@@ -1,0 +1,7 @@
+step,script,started_at_utc,duration_seconds,status,return_code
+Database validation,src/validate_db.py,2026-12-10T10:15:52.728795+00:00,6.926,PASS,0
+Database ER diagram,src/generate_erd.py,2026-12-10T10:15:59.655849+00:00,1.137,PASS,0
+Exploratory trend analysis,src/raw_trends.py,2026-12-10T10:16:00.792916+00:00,3.187,PASS,0
+Statistical missingness analysis,src/missingness_analysis.py,2026-12-10T10:16:03.981610+00:00,2.849,PASS,0
+Hospital congestion analysis,src/hospital_analysis.py,2026-12-10T10:16:06.831105+00:00,4.675,PASS,0
+Adjusted regression and sensitivity,src/adjusted_analysis.py,2026-12-10T10:16:11.506869+00:00,4.363,PASS,0
