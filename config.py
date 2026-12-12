@@ -71,6 +71,55 @@ EXPECTED_TROLLEY_VALUES = 7306
 EXPECTED_WEATHER_ROWS = 87672
 
 
+
+# Student C: models and evaluation
+
+INPUT_DB = DATA_DIR / "input" / "features_tables.sqlite"   # optional copy of Student B's tables, never changed
+
+LONG_WAIT_MIN = LONG_WAIT_MINUTES       # a call waits long if call received -> arrival at scene > 60 minutes
+WAIT_CAP_MIN = 12 * 60                  # waits above 12 hours are treated as recording errors and excluded
+THRESHOLD_SENSITIVITY_MIN = [30, 90]
+CAP_SENSITIVITY_MIN = [6 * 60, None]    # None = no cap
+
+# split by year, never at random
+TRAIN_YEARS = list(range(2016, 2024))   # 2016-2023
+VALID_YEAR = 2024                       # tuning and early stopping
+TEST_YEAR = 2025                        # used once, for the final numbers
+
+# drift test: training windows, all tested on TEST_YEAR
+DRIFT_WINDOWS = {
+    "2016-2019 (pre-pandemic)": list(range(2016, 2020)),
+    "2022-2023 (recent)": [2022, 2023],
+    "2016-2023 (main)": TRAIN_YEARS,
+}
+
+SEED = RANDOM_SEED
+LGBM_BASE = dict(
+    objective="binary",
+    learning_rate=0.05,
+    n_estimators=2000,          # upper bound; early stopping on VALID_YEAR picks the real number
+    subsample=0.8,
+    subsample_freq=1,
+    colsample_bytree=0.8,
+    reg_lambda=1.0,
+    random_state=SEED,
+    n_jobs=-1,
+    verbose=-1,
+)
+# grid searched on VALID_YEAR (AUC); the best setting is used everywhere else
+LGBM_GRID = [
+    dict(num_leaves=31, min_child_samples=100),
+    dict(num_leaves=63, min_child_samples=100),
+    dict(num_leaves=127, min_child_samples=200),
+    dict(num_leaves=255, min_child_samples=400),
+]
+EARLY_STOPPING_ROUNDS = 100
+
+SUBGROUP_MIN_N = 200        # subgroups smaller than this get no AUC
+SHAP_SAMPLE = 20000         # test calls used for feature contributions
+ERROR_TOP_N = 1000          # most confident mistakes of each kind for the error analysis
+
+
 # Ensure required directories exist
 
 for directory in [
