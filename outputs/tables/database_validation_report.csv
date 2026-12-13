@@ -1,0 +1,74 @@
+check,actual,expected,status
+SQLite integrity,ok,ok,PASS
+Foreign key violations,0,0,PASS
+raw_ambulance_incidents,799993,799993,PASS
+raw_fire_incidents,109724,109724,PASS
+raw_trolleys,7306,7306,PASS
+raw_weather,87672,87672,PASS
+source_manifest,13,13,PASS
+SHA-256: dfb-ambulance-incidents-2025.csv,True,True,PASS
+File size: dfb-ambulance-incidents-2025.csv,9074000,9074000,PASS
+Source rows: dfb-ambulance-incidents-2025.csv,83233,83233,PASS
+SHA-256: dfb-fire-incidents-2025.csv,True,True,PASS
+File size: dfb-fire-incidents-2025.csv,1341273,1341273,PASS
+Source rows: dfb-fire-incidents-2025.csv,12960,12960,PASS
+SHA-256: 2024-dfb-ambulance-incidents-da.csv,True,True,PASS
+File size: 2024-dfb-ambulance-incidents-da.csv,8867924,8867924,PASS
+Source rows: 2024-dfb-ambulance-incidents-da.csv,81435,81435,PASS
+SHA-256: 2023-open-data-dfb-ambulance.csv,True,True,PASS
+File size: 2023-open-data-dfb-ambulance.csv,8812911,8812911,PASS
+Source rows: 2023-open-data-dfb-ambulance.csv,80916,80916,PASS
+SHA-256: dfb-fire-2023-opendata.csv,True,True,PASS
+File size: dfb-fire-2023-opendata.csv,1139281,1139281,PASS
+Source rows: dfb-fire-2023-opendata.csv,10951,10951,PASS
+SHA-256: da-opendata-2020-to-2022-with-stn-area.csv,True,True,PASS
+File size: da-opendata-2020-to-2022-with-stn-area.csv,23506550,23506550,PASS
+Source rows: da-opendata-2020-to-2022-with-stn-area.csv,236564,236564,PASS
+SHA-256: df-opendata-2020-to-2022-with-stn-area.csv,True,True,PASS
+File size: df-opendata-2020-to-2022-with-stn-area.csv,3664923,3664923,PASS
+Source rows: df-opendata-2020-to-2022-with-stn-area.csv,35163,35163,PASS
+SHA-256: da-opendata-2018-to-2019-with-stn-area.csv,True,True,PASS
+File size: da-opendata-2018-to-2019-with-stn-area.csv,17212080,17212080,PASS
+Source rows: da-opendata-2018-to-2019-with-stn-area.csv,158798,158798,PASS
+SHA-256: df-opendata-2018-to-2019-with-stn-area.csv,True,True,PASS
+File size: df-opendata-2018-to-2019-with-stn-area.csv,2615553,2615553,PASS
+Source rows: df-opendata-2018-to-2019-with-stn-area.csv,25174,25174,PASS
+SHA-256: da-opendata-2016-to-2017-with-stn-area.csv,True,True,PASS
+File size: da-opendata-2016-to-2017-with-stn-area.csv,17270089,17270089,PASS
+Source rows: da-opendata-2016-to-2017-with-stn-area.csv,159047,159047,PASS
+SHA-256: df-opendata-2016-to-2017-with-stn-area.csv,True,True,PASS
+File size: df-opendata-2016-to-2017-with-stn-area.csv,2645493,2645493,PASS
+Source rows: df-opendata-2016-to-2017-with-stn-area.csv,25476,25476,PASS
+SHA-256: KTA02_original.json,True,True,PASS
+File size: KTA02_original.json,203506,203506,PASS
+Source rows: KTA02_original.json,7306,7306,PASS
+SHA-256: dublin_weather_original.json,True,True,PASS
+File size: dublin_weather_original.json,6122012,6122012,PASS
+Source rows: dublin_weather_original.json,87672,87672,PASS
+Ambulance years,10,10,PASS
+Fire years,9,9,PASS
+Fire 2024 unavailable,True,True,PASS
+Missing CD in 2020-2022 source,236564,236564,PASS
+Missing snow depth,87672,87672,PASS
+Trolley statistics,"['KTA02C01', 'KTA02C02']","['KTA02C01', 'KTA02C02']",PASS
+Trolley regions,['IE0'],['IE0'],PASS
+KTA02C01 missing dates,0,0,PASS
+KTA02C01 extra dates,0,0,PASS
+KTA02C01 duplicate dates,0,0,PASS
+KTA02C02 missing dates,0,0,PASS
+KTA02C02 extra dates,0,0,PASS
+KTA02C02 duplicate dates,0,0,PASS
+Missing trolley values,0,0,PASS
+Missing weather hours,0,0,PASS
+Extra weather hours,0,0,PASS
+Duplicate weather timestamps,0,0,PASS
+Missing weather: temperature_2m,0,0,PASS
+Missing weather: apparent_temperature,0,0,PASS
+Missing weather: relative_humidity_2m,0,0,PASS
+Missing weather: precipitation,0,0,PASS
+Missing weather: rain,0,0,PASS
+Missing weather: snowfall,0,0,PASS
+Missing weather: weather_code,0,0,PASS
+Missing weather: surface_pressure,0,0,PASS
+Missing weather: wind_speed_10m,0,0,PASS
+Missing weather: wind_gusts_10m,0,0,PASS

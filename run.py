@@ -1,34 +1,129 @@
+
+import argparse
 import subprocess
 import sys
 import time
-from pathlib import Path
 
 import config
 
-# Each student should add their Python file steps here
-STEPS = [
+
+# Student A: Data acquisition and database design
+
+ACQUISITION_STEPS = [
+    ("Source discovery", "src/inspect_sources.py"),
+    ("DFB data acquisition", "src/download.py"),
+    ("Raw data validation", "src/validate_raw.py"),
+    ("Temporal coverage", "src/check_coverage.py"),
+    ("Hospital trolley acquisition", "src/inspect_trolleys.py"),
+    ("Hospital trolley preparation", "src/prepare_trolleys.py"),
+    ("Weather acquisition", "src/download_weather.py"),
+    ("Database ingestion", "src/ingest.py"),
+]
+
+
+# Student A: Validation and statistical analysis
+
+ANALYSIS_STEPS = [
+    ("Database validation", "src/validate_db.py"),
+    ("Database ER diagram", "src/generate_erd.py"),
+    ("Exploratory trends", "src/raw_trends.py"),
+    ("Missingness analysis", "src/missingness_analysis.py"),
+    ("Hospital congestion analysis", "src/hospital_analysis.py"),
+    ("Adjusted regression", "src/adjusted_analysis.py"),
+]
+
+
+# Original team pipeline
+
+TEAM_STEPS = [
     ("Data Cleaning", "src/clean.py"),
     ("Features and leakage checks", "src/features.py"),
     ("Trends and hospital analysis", "src/trends.py"),
 ]
 
-#runs each of the steps (files) listed above
+
+STEPS = ACQUISITION_STEPS + ANALYSIS_STEPS + TEAM_STEPS
+
+
 def main():
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--student-a",
+        action="store_true",
+        help="Run Student A pipeline only."
+    )
+
+    parser.add_argument(
+        "--analysis-only",
+        action="store_true",
+        help="Use an existing database."
+    )
+
+    args = parser.parse_args()
+
+    if args.analysis_only:
+
+        if not config.DB_PATH.exists():
+            raise SystemExit("Database not found.")
+
+        steps = ANALYSIS_STEPS.copy()
+
+    else:
+
+        if config.DB_PATH.exists():
+            raise SystemExit(
+                "Database already exists. "
+                "Use --analysis-only to protect it."
+            )
+
+        steps = ACQUISITION_STEPS + ANALYSIS_STEPS
+
+    if not args.student_a:
+        steps += TEAM_STEPS
+
+    for name, script in steps:
+        if not (config.ROOT / script).is_file():
+            raise SystemExit(f"Missing script: {script}")
+
     t0 = time.time()
     rows = []
-    for name, script in STEPS:
+
+    for name, script in steps:
+
         print(f"\n===== {name} ({script}) =====", flush=True)
+
         t = time.time()
-        subprocess.run([sys.executable, str(config.ROOT / script)], check=True, cwd=config.ROOT)
-        rows.append((name, time.time() - t))
-        print(f"----- {name}: {rows[-1][1]:.0f} s", flush=True)
+
+        result = subprocess.run(
+            [sys.executable, str(config.ROOT / script)],
+            cwd=config.ROOT
+        )
+
+        elapsed = time.time() - t
+
+        status = "PASS" if result.returncode == 0 else "FAIL"
+
+        rows.append((name, elapsed, status))
+
+        with open(config.TAB_DIR / "runtime.csv", "w") as f:
+
+            f.write("step,seconds,status\n")
+
+            for n, s, status_value in rows:
+                f.write(f"{n},{s:.2f},{status_value}\n")
+
+        print(f"----- {name}: {elapsed:.2f} s - {status}")
+
+        if result.returncode != 0:
+            raise SystemExit(f"Pipeline stopped: {name}")
+
     total = time.time() - t0
-    with open(config.TAB_DIR / "runtime.csv", "w") as f:
-        f.write("step,seconds\n")
-        for n, s in rows:
-            f.write(f"{n},{s:.0f}\n")
-        f.write(f"total,{total:.0f}\n")
-    print(f"\nall steps finished in {total / 60:.1f} minutes")
+
+    print(f"\nAll steps finished in {total / 60:.1f} minutes")
+    print(f"Successful steps: {len(rows)}")
+
 
 if __name__ == "__main__":
     main()

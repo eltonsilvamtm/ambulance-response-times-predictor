@@ -1,0 +1,39 @@
+{
+    "provider": "Open-Meteo",
+    "weather_model": "ERA5",
+    "retrieved_at_utc": "2026-12-09T14:09:40.464311+00:00",
+    "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.3498&longitude=-6.2603&start_date=2016-01-01&end_date=2025-12-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cweather_code%2Csurface_pressure%2Cwind_speed_10m%2Cwind_gusts_10m&timezone=GMT&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&models=era5",
+    "request_parameters": {
+        "latitude": 53.3498,
+        "longitude": -6.2603,
+        "start_date": "2016-01-01",
+        "end_date": "2025-12-31",
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,rain,snowfall,snow_depth,weather_code,surface_pressure,wind_speed_10m,wind_gusts_10m",
+        "timezone": "GMT",
+        "temperature_unit": "celsius",
+        "wind_speed_unit": "kmh",
+        "precipitation_unit": "mm",
+        "models": "era5"
+    },
+    "requested_latitude": 53.3498,
+    "requested_longitude": -6.2603,
+    "returned_latitude": 53.25,
+    "returned_longitude": -6.25,
+    "elevation": 11.0,
+    "timezone": "GMT",
+    "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "\u00b0C",
+        "apparent_temperature": "\u00b0C",
+        "relative_humidity_2m": "%",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "weather_code": "wmo code",
+        "surface_pressure": "hPa",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h"
+    },
+    "sha256": "20e73661d5eb9844eb1c7c082e59c8a11dd426105fa64d27e24e355360e95803"
+}

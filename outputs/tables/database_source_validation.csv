@@ -1,0 +1,14 @@
+source_file,table,expected_rows,actual_rows,checksum_verified
+dfb-ambulance-incidents-2025.csv,raw_ambulance_incidents,83233,83233,True
+dfb-fire-incidents-2025.csv,raw_fire_incidents,12960,12960,True
+2024-dfb-ambulance-incidents-da.csv,raw_ambulance_incidents,81435,81435,True
+2023-open-data-dfb-ambulance.csv,raw_ambulance_incidents,80916,80916,True
+dfb-fire-2023-opendata.csv,raw_fire_incidents,10951,10951,True
+da-opendata-2020-to-2022-with-stn-area.csv,raw_ambulance_incidents,236564,236564,True
+df-opendata-2020-to-2022-with-stn-area.csv,raw_fire_incidents,35163,35163,True
+da-opendata-2018-to-2019-with-stn-area.csv,raw_ambulance_incidents,158798,158798,True
+df-opendata-2018-to-2019-with-stn-area.csv,raw_fire_incidents,25174,25174,True
+da-opendata-2016-to-2017-with-stn-area.csv,raw_ambulance_incidents,159047,159047,True
+df-opendata-2016-to-2017-with-stn-area.csv,raw_fire_incidents,25476,25476,True
+KTA02_original.json,raw_trolleys,7306,7306,True
+dublin_weather_original.json,raw_weather,87672,87672,True
