@@ -1,0 +1,8 @@
+raw_code,priority,priority_name,priority_rank,n_rows,in_scope_rows
+D,D,Delta,5,375503,375503
+A,A,Alpha,2,138260,138260
+C,C,Charlie,4,126686,126686
+B,B,Bravo,3,116071,116071
+O,O,Omega,1,22061,22061
+E,E,Echo,6,21192,21192
+Null,,,,220,220

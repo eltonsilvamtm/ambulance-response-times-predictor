@@ -1,0 +1,4 @@
+kind,sundays,total_calls_received_01h,mean_calls_received_01h,min_calls,max_calls
+clocks go back (01:00-01:59 happens twice),10,196,19.6,10,31
+clocks go forward (01:00-01:59 does not exist),10,0,0.0,0,0
+ordinary Sunday,502,5465,10.89,2,24

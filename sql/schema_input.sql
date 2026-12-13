@@ -1,7 +1,7 @@
 -- Input tables. Student C does NOT create these: they are built by the
 -- cleaning and feature steps (Student B) and arrive in
 -- data/input/features_tables.sqlite. This file documents the layout that
--- 06_models.py expects and is used by tools/refresh_input.py.
+-- 06_models_evaluation.py expects and is used by tools/refresh_input.py.
 -- Local times are Irish wall-clock time; columns ending in _utc are UTC.
 
 CREATE TABLE IF NOT EXISTS stations (

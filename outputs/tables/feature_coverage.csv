@@ -1,0 +1,8 @@
+item,value
+ambulance calls with features,799993.0
+calls with no weather match,0.0
+calls with no trolley count (first day of the series),146.0
+"calls with no fire-load features (2024, no fire file)",81435.0
+calls received in the repeated hour when clocks go back,196.0
+mean calls waiting (all years),4.56
+share of calls whose crew end time is not MAV (fallback used),0.0975

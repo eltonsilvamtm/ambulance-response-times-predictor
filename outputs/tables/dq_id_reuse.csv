@@ -1,0 +1,12 @@
+service,source_file,rows,distinct_ids,min_id,max_id,ids_repeated_within_file,ids_also_in_another_file
+ambulance,2023-open-data-dfb-ambulance.csv,80916,80916,2,137940,0,79523
+ambulance,2024-dfb-ambulance-incidents-da.csv,81435,81435,1,81435,0,81435
+ambulance,da-opendata-2016-to-2017-with-stn-area.csv,159047,159047,1,226070,0,146960
+ambulance,da-opendata-2018-to-2019-with-stn-area.csv,158798,158798,1,257213,0,141964
+ambulance,da-opendata-2020-to-2022-with-stn-area.csv,236564,236564,2,405908,0,139040
+ambulance,dfb-ambulance-incidents-2025.csv,83233,83233,1,83233,0,83198
+fire,df-opendata-2016-to-2017-with-stn-area.csv,25476,25476,1,45887,0,22812
+fire,df-opendata-2018-to-2019-with-stn-area.csv,25174,25174,1,44014,0,22473
+fire,df-opendata-2020-to-2022-with-stn-area.csv,35163,35163,1,55101,0,25257
+fire,dfb-fire-2023-opendata.csv,10951,10951,1,16711,0,10761
+fire,dfb-fire-incidents-2025.csv,12960,12960,1,12960,0,12570

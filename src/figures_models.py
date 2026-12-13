@@ -1,6 +1,6 @@
 """Figures for Student C's results (outputs/figures/c*_*.png).
 
-Reads the CSV tables written by 06_models.py and the predictions table in data/dfb.sqlite.
+Reads the CSV tables written by 06_models_evaluation.py and the predictions table in data/dfb.sqlite.
 Every figure footer names the run_id it was drawn from.
 """
 import matplotlib

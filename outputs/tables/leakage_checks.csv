@@ -1,0 +1,6 @@
+check,calls_tested,mismatches
+brute-force recount of live-queue features,300,0
+"truncation test: hide all events at or after the call, recompute (ambulance queue)",100,0
+truncation test (fire-load features),100,0
+independent SQL query (sql/live_queue_check.sql),150,0
+feature table has no column taken from the call's own dispatch/arrival,799993,0

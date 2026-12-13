@@ -1,0 +1,15 @@
+stage,rows
+"raw rows loaded, all files (2016-2025)",909717
+"raw ambulance rows, all files",799993
+"raw fire rows, all files",109724
+"out of scope (before 2016), kept in raw tables only",0
+cleaned incidents 2016-2025 (table incidents),909717
+  of which ambulance calls,799993
+  of which fire incidents,109724
+"ambulance: station not matched (kept, flagged)",9
+"ambulance: priority unknown (kept, flagged)",220
+"ambulance: exact duplicate of another row (kept, counted)",0
+ambulance: no arrival time (excluded from the wait target),126676
+ambulance: arrival before call after rebuild (excluded),37
+ambulance: wait over 720 min (excluded as recording error),68
+ambulance calls usable for the wait target,673212
