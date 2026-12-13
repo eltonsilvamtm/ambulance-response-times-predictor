@@ -16,3 +16,5 @@ data/raw/
 *.sqlite-shm
 *.tmp
 outputs/tables/dublin_weather_hourly.csv
+.pytest_cache/
+data/input/

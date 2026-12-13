@@ -42,7 +42,16 @@ TEAM_STEPS = [
 ]
 
 
-STEPS = ACQUISITION_STEPS + ANALYSIS_STEPS + TEAM_STEPS
+# Student C: models and evaluation (needs the tables built by the team pipeline)
+
+MODEL_STEPS = [
+    ("Model input check", "src/check_input.py"),
+    ("Models and experiments", "src/06_models.py"),
+    ("Model figures", "src/figures_c.py"),
+]
+
+
+STEPS = ACQUISITION_STEPS + ANALYSIS_STEPS + TEAM_STEPS + MODEL_STEPS
 
 
 def main():
@@ -61,9 +70,23 @@ def main():
         help="Use an existing database."
     )
 
+    parser.add_argument(
+        "--student-c",
+        action="store_true",
+        help="Run Student C steps only, on an existing database "
+             "that already holds Student B's tables."
+    )
+
     args = parser.parse_args()
 
-    if args.analysis_only:
+    if args.student_c:
+
+        if not config.DB_PATH.exists():
+            raise SystemExit("Database not found.")
+
+        steps = MODEL_STEPS.copy()
+
+    elif args.analysis_only:
 
         if not config.DB_PATH.exists():
             raise SystemExit("Database not found.")
@@ -80,8 +103,8 @@ def main():
 
         steps = ACQUISITION_STEPS + ANALYSIS_STEPS
 
-    if not args.student_a:
-        steps += TEAM_STEPS
+    if not args.student_a and not args.student_c:
+        steps += TEAM_STEPS + MODEL_STEPS
 
     for name, script in steps:
         if not (config.ROOT / script).is_file():
