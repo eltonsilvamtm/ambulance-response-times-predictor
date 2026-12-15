@@ -157,4 +157,5 @@ own README files.
 | `error_analysis_profile.csv`, `error_analysis_examples.csv` | the 1,000 most confident misses and false alarms | `error_analysis()` |
 | `model_feature_importance.csv` | LightGBM gain per feature | `headline()` |
 | `outputs/models/lgbm_main.txt` | the final LightGBM model | `headline()` |
+| `outputs/models/model_results_20261211-1158.sqlite` | database copy of the results in the report: tables `model_runs`, `predictions` and `model_feature_importance` | copied from `data/dfb.sqlite` |
 | table `predictions` | 2025 scores of the baselines and LightGBM, per call | `06_models_evaluation.py` |

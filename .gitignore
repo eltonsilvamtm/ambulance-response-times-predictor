@@ -18,3 +18,4 @@ data/raw/
 outputs/tables/dublin_weather_hourly.csv
 .pytest_cache/
 data/input/
+!outputs/models/model_results_*.sqlite
