@@ -142,6 +142,21 @@ of `config.py`; feature groups are defined once, in `FEATURE_GROUPS` in `src/mod
 Method and details: `README_STUDENT_C.md`. The outputs of Students A and B are listed in their
 own README files.
 
+**Note on the model results.** The model tables and figures in the report and in `outputs/` come from
+run `20261211-1158`. Its results are also in `outputs/models/model_results_20261211-1158.sqlite`.
+The submitted `dfb.sqlite` was built by a later full run, `20261213-2239`, with a different weather
+download, so some model values differ slightly:
+
+| LightGBM on 2025 | Report, `20261211-1158` | Submitted database, `20261213-2239` |
+|---|---:|---:|
+| AUC | 0.834 | 0.834 |
+| Recall | 73.8% | 73.9% |
+| Precision in the top 10% | 70.4% | 70.8% |
+| Long Echo waits flagged | 0 of 71 | 1 of 71 |
+
+Across all 32 model runs the AUC differs by less than 0.001. The calls, the target and every feature
+except the six weather columns are the same in both; the station ids are numbered differently.
+
 | Output (`outputs/tables/`, `outputs/figures/`) | What it shows | Written by |
 |---|---|---|
 | `split_counts.csv` | calls and long-wait share in train (2016-2023), tuning (2024) and test (2025) | `06_models_evaluation.py` |
