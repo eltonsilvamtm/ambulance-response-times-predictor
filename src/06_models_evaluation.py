@@ -9,7 +9,7 @@ Target: 1 if the wait from call received to arrival at scene is over LONG_WAIT_M
 Split by year: train 2016-2023, tune 2024, test 2025. The test year is used only for reporting.
 Every number written carries a run_id that is also a row in model_runs.
 
-Usage: python src/06_models.py [--quick]   (--quick trains on 20% of the training years, for testing)
+Usage: python src/06_models_evaluation.py [--quick]   (--quick trains on 20% of the training years, for testing)
 """
 import argparse
 import json

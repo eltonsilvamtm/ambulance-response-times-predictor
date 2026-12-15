@@ -1,15 +1,11 @@
 step,seconds,status
-Source discovery,4.77,PASS
-DFB data acquisition,0.22,PASS
-Raw data validation,2.25,PASS
-Temporal coverage,1.36,PASS
-Hospital trolley acquisition,0.92,PASS
-Hospital trolley preparation,0.25,PASS
-Weather acquisition,0.74,PASS
-Database ingestion,10.35,PASS
-Database validation,5.64,PASS
-Database ER diagram,1.13,PASS
-Exploratory trends,3.21,PASS
-Missingness analysis,2.95,PASS
-Hospital congestion analysis,4.24,PASS
-Adjusted regression,4.25,PASS
+1 acquire,19.10,PASS
+2 ingest,26.41,PASS
+5 data analysis,83.76,PASS
+unit tests: midnight rollover,1.06,PASS
+3 clean,86.16,PASS
+4 features and leakage checks,43.56,PASS
+figures,3.92,PASS
+Model input check,2.20,PASS
+6 models and evaluation,546.70,PASS
+Model figures,8.99,PASS

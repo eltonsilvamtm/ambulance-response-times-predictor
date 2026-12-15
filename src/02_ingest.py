@@ -456,20 +456,6 @@ def main():
             if statement.strip():
                 connection.execute(text(statement))
 
-        # Safety check: do not overwrite existing data.
-
-        for table in EXPECTED:
-
-            count = connection.execute(
-                text(f"SELECT COUNT(*) FROM {table}")
-            ).scalar_one()
-
-            if count != 0:
-                raise RuntimeError(
-                    f"{table} is not empty. "
-                    "Ingestion stopped to protect data."
-                )
-
         load_incidents(connection)
         load_trolleys(connection)
         load_weather(connection)

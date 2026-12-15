@@ -72,6 +72,29 @@ EXPECTED_WEATHER_ROWS = 87672
 
 
 
+# Student B: cleaning and features
+
+YEARS = list(range(START_YEAR, END_YEAR + 1))
+LOCAL_TZ = LOCAL_TIMEZONE
+WEATHER_VARS = ["temperature_2m", "relative_humidity_2m", "precipitation", "rain",
+                "snowfall", "wind_speed_10m", "wind_gusts_10m"]
+
+# Timestamp rebuilding. A stage whose time of day is earlier than the latest
+# stage so far by at least this many hours is taken to be on the next day.
+ROLLOVER_MIN_BACKSTEP_HOURS = 6.0
+
+# Live-queue and fire-load features (minutes)
+QUEUE_WINDOW_MIN = 180        # a call counts as waiting for at most 3 hours
+QUEUE_LONG_WINDOW_MIN = 720   # second queue count: calls waiting 3 to 12 hours
+RECENT_WINDOW_MIN = 60
+BUSY_CAP_MIN = 360            # an incident counts as in progress for at most 6 hours
+FIRE_OPEN_CAP_MIN = 720       # a fire incident counts as open for at most 12 hours
+
+# The 8 am trolley count for a day is treated as known from this local hour on
+# that day; earlier calls use the previous day's count.
+TROLLEY_KNOWN_FROM_HOUR = 12
+
+
 # Student C: models and evaluation
 
 INPUT_DB = DATA_DIR / "input" / "features_tables.sqlite"   # optional copy of Student B's tables, never changed

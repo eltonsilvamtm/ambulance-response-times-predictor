@@ -1,7 +1,7 @@
 # Student C: models and evaluation
 
 This part trains the models and runs every experiment of the evaluation. Its input is
-Student B's hand-over database; it never changes that file.
+the tables built by Student B's cleaning and feature steps (`README_STUDENT_B.md`); it never changes them.
 
 ## 1. Set up and run
 
@@ -9,20 +9,20 @@ Student B's hand-over database; it never changes that file.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt    # exact versions used: requirements-lock.txt
-python run.py                      # whole project; Student C steps are 6-8
+python run.py                      # whole project; the Student C steps run last
 python run.py --student-c          # Student C steps only, on an existing database (about 5 minutes)
-python -m pytest tests             # set-up checks, no database needed
+python -m pytest tests             # set-up checks and Student B's midnight-rule tests, no database needed
 ```
 
-`python src/06_models.py --quick` trains on 20% of the training years (about 2 minutes), for
+`python src/06_models_evaluation.py --quick` trains on 20% of the training years (about 2 minutes), for
 checking that everything runs.
 
 | Step | Script | What it does |
 |---|---|---|
-| 6 | `src/check_input.py` | stops if a table is missing or empty, a feature column is missing, or feature rows ≠ ambulance calls |
-| 7 | `src/06_models.py` | baselines, tuning, main model and every experiment (below) |
-| 8 | `src/figures_c.py` | the seven figures `outputs/figures/c*.png` |
-| test | `tests/test_model_setup.py` | no outcome column is a feature, every feature is in one group, the split is by year, the target is `> 60` |
+| Model input check | `src/check_input.py` | stops if a table is missing or empty, a feature column is missing, or feature rows ≠ ambulance calls |
+| Models and experiments | `src/06_models_evaluation.py` | baselines, tuning, main model and every experiment (below) |
+| Model figures | `src/figures_models.py` | the seven figures `outputs/figures/c*.png` |
+| Tests | `tests/test_model_setup.py` | no outcome column is a feature, every feature is in one group, the split is by year, the target is `> 60` |
 
 All settings (years, 60-minute threshold, 12-hour cap, seed, LightGBM grid) are in the Student C
 block of `config.py`. Feature groups are defined once, in `FEATURE_GROUPS` in `src/model_common.py`.
@@ -30,7 +30,7 @@ block of `config.py`. Feature groups are defined once, in `FEATURE_GROUPS` in `s
 ## 2. Input
 
 The tables `incidents` (909,717 rows), `incident_features` (799,993) and `stations` (14), built by
-the cleaning and feature steps in `data/dfb.sqlite`. Layout: `sql/schema_input.sql`.
+the cleaning and feature steps in `data/dfb.sqlite` (`README_STUDENT_B.md`). Layout: `sql/schema_input.sql`.
 To run only the model steps from Student B's hand-over file, copy it to `data/dfb.sqlite` and run
 `python run.py --student-c`. `python tools/refresh_input.py "<path to B's database>"` copies just
 these three tables into `data/input/features_tables.sqlite`.
@@ -58,11 +58,11 @@ these three tables into `data/input/features_tables.sqlite`.
 Every result row carries a `run_id` (`<batch>-<n>`) that is also a row of the table `model_runs`
 in `data/dfb.sqlite` (and `outputs/tables/model_runs.csv`), with its settings, training years and metrics.
 All files below are rewritten by `python run.py` (or `python run.py --student-c`); a single step
-can be rerun with `python src/06_models.py` then `python src/figures_c.py`.
+can be rerun with `python src/06_models_evaluation.py` then `python src/figures_models.py`.
 
 | Output | Answers | Written by |
 |---|---|---|
-| `split_counts.csv` | calls and long-wait share per split | `06_models.py` |
+| `split_counts.csv` | calls and long-wait share per split | `06_models_evaluation.py` |
 | `model_tuning.csv` | the four LightGBM settings on 2024 | `tune()` |
 | `model_results.csv`, fig `c1_roc_test.png` | baselines against main model: AUC, average precision, Brier, precision/recall at the alert threshold, precision in the top 10% | `headline()` |
 | `ablation_add_group.csv`, `ablation_drop_group.csv`, fig `c2_ablation.png` | **main question**: which information matters (add one group at a time; remove one group from the full model) | `ablation()` |
@@ -75,7 +75,7 @@ can be rerun with `python src/06_models.py` then `python src/figures_c.py`.
 | `error_analysis_profile.csv`, `error_analysis_examples.csv` | what the most confident mistakes share | `error_analysis()` |
 | `model_feature_importance.csv` (+ table) | LightGBM gain per feature | `headline()` |
 | `outputs/models/lgbm_main.txt` | the final model | `headline()` |
-| table `predictions` | 2025 scores of both baselines and the main model, per call | `06_models.py` |
+| table `predictions` | 2025 scores of both baselines and the main model, per call | `06_models_evaluation.py` |
 
 ## 5. Things to know
 

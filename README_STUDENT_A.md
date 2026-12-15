@@ -69,6 +69,8 @@ The SQL schema is available in `sql/schema.sql`.
 
 The entity-relationship diagram is available in `outputs/figures/raw_database_erd.svg`.
 
+After the full pipeline has run, the same database also holds Student B's cleaned and feature tables (`README_STUDENT_B.md`) and Student C's model tables (`README_STUDENT_C.md`). The five raw tables are never changed by those steps.
+
 ## 5. Installation
 
 Python 3.13.15 was used during development and testing.
@@ -95,36 +97,25 @@ The tested environment should be documented using `requirements-lock.txt` and `p
 
 ## 6. Running the Pipeline
 
-### Full Pipeline
-
-For a fresh project directory without an existing database:
+Student A's steps run from the group runner `run.py`:
 
 ```bash
-python run_student_a.py
+python run.py --student-a
 ```
 
-This mode is designed to perform source discovery, data acquisition, validation, database ingestion and statistical analysis.
+This performs source discovery, data acquisition, validation, database ingestion and statistical analysis. It deletes `data/dfb.sqlite` first, because `src/02_ingest.py` adds rows to the raw tables instead of replacing them. Downloaded files in `data/raw/` are kept. `python run.py` runs these steps followed by the Student B and Student C steps.
 
-### Analysis-Only Mode
+The code is in three files, numbered after the team's six stages:
 
-For an existing validated database and locally available raw source files:
+| File | Steps (one function each, run in this order) |
+|---|---|
+| `src/01_acquire.py` | source discovery, DFB data acquisition, raw data validation, temporal coverage and header mapping, hospital trolley acquisition, hospital trolley preparation, historical weather acquisition |
+| `src/02_ingest.py` | database ingestion |
+| `src/05_data_analysis.py` | database validation, entity-relationship diagram, exploratory trends, statistical missingness analysis, hospital congestion analysis, adjusted regression and sensitivity |
 
-```bash
-python run_student_a.py --analysis-only
-```
+Each file can also be run on its own, for example `python src/05_data_analysis.py` to repeat the analysis on an existing database.
 
-This mode executes:
-
-1. Database validation.
-2. Entity-relationship diagram generation.
-3. Exploratory trend analysis.
-4. Statistical missingness analysis.
-5. Hospital congestion analysis.
-6. Adjusted regression and sensitivity analysis.
-
-The pipeline stops if a component returns a non-zero exit code.
-
-Existing databases are protected against accidental overwriting.
+The pipeline stops at the first step that fails, and writes the seconds per step to `outputs/tables/runtime.csv`.
 
 ## 7. Validation Results
 
@@ -184,7 +175,7 @@ Principal outputs include:
 - `response_threshold_sensitivity.csv`
 - `threshold_regression_sensitivity.csv`
 - `hac_sensitivity_results.csv`
-- `student_a_runtime.csv`
+- `runtime.csv`
 
 ## 10. Known Data and Methodological Limitations
 
@@ -206,9 +197,9 @@ The raw database provides the foundation for subsequent data cleaning, feature e
 
 Student A's preliminary statistical analysis is separate from the final predictive modelling pipeline.
 
-Final response-time definitions, feature availability and cleaning rules must be harmonised with the Student B and Student C components.
+The final response-time definitions, cleaning rules and feature availability are set by the Student B cleaning and feature steps (`README_STUDENT_B.md`), which read the raw tables described here.
 
-The existing group-level `run.py` is retained without modification.
+The group-level `run.py` runs Student A's steps first (`python run.py --student-a` runs them on their own).
 
 ## 12. Reproducibility Statement
 

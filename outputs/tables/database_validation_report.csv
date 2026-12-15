@@ -43,7 +43,7 @@ SHA-256: KTA02_original.json,True,True,PASS
 File size: KTA02_original.json,203506,203506,PASS
 Source rows: KTA02_original.json,7306,7306,PASS
 SHA-256: dublin_weather_original.json,True,True,PASS
-File size: dublin_weather_original.json,6122012,6122012,PASS
+File size: dublin_weather_original.json,6122013,6122013,PASS
 Source rows: dublin_weather_original.json,87672,87672,PASS
 Ambulance years,10,10,PASS
 Fire years,9,9,PASS

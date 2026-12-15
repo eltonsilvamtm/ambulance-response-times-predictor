@@ -1,0 +1,16 @@
+raw_name,station_id,match_method,n_rows,in_scope_rows,station_name
+Balbriggan Fire Station,1,exact after removing 'Fire Station',15009,15009,Balbriggan
+Blanchardstown Fire Station,2,exact after removing 'Fire Station',55882,55882,Blanchardstown
+Dolphins Barn Fire Station,3,exact after removing 'Fire Station',92688,92688,Dolphins Barn
+Donnybrook Fire Station,4,exact after removing 'Fire Station',36790,36790,Donnybrook
+Dun Laoghaire Fire Station,5,exact after removing 'Fire Station',12972,12972,Dun Laoghaire
+Finglas Fire Station,6,exact after removing 'Fire Station',86040,86040,Finglas
+Kilbarrack Fire Station,7,exact after removing 'Fire Station',105309,105309,Kilbarrack
+North Strand Fire Station,8,exact after removing 'Fire Station',44033,44033,North Strand
+Phibsborough Fire Station,9,exact after removing 'Fire Station',92045,92045,Phibsborough
+Rathfarnharm Fire Station,10,exact after removing 'Fire Station',53666,53666,Rathfarnham
+Skerries Fire Station,11,exact after removing 'Fire Station',12431,12431,Skerries
+Swords Fire Station,12,exact after removing 'Fire Station',40666,40666,Swords
+Tallaght Fire Station,13,exact after removing 'Fire Station',151265,151265,Tallaght
+Tara Street Fire Station,14,exact after removing 'Fire Station',110912,110912,Tara Street (HQ)
+Null,,unmatched,9,9,
